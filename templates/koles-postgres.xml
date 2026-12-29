@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>koles-postgres</Name>
+  <Repository>postgres:17.12</Repository>
+  <Registry>https://hub.docker.com/_/postgres</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/koleshq/koles/issues</Support>
+  <Project>https://koles.app</Project>
+  <Overview>The database of Koles: the official Postgres 17 image with the login and the database Koles expects. Install it first, then the koles template. Do not share it with other apps: Koles creates its own roles in it.</Overview>
+  <Category>Productivity: Tools:Utilities</Category>
+  <Icon>https://raw.githubusercontent.com/koleshq/koles/main/site/assets/koles-logo-512.png</Icon>
+  <License>PostgreSQL</License>
+  <ExtraParams>--restart=unless-stopped --shm-size=128m</ExtraParams>
+  <Config Name="Port" Target="5432" Default="5447" Mode="tcp" Description="Koles connects here. Your network can reach it too: keep the password long." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Data" Target="/var/lib/postgresql/data" Default="/mnt/user/appdata/koles-postgres" Mode="rw" Description="The database." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Password" Target="POSTGRES_PASSWORD" Default="" Mode="" Description="Make it in the Unraid terminal: openssl rand -hex 24. It is set on the first start only." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="User" Target="POSTGRES_USER" Default="koles" Mode="" Description="" Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Database" Target="POSTGRES_DB" Default="koles" Mode="" Description="" Type="Variable" Display="advanced" Required="true" Mask="false"/>
+</Container>

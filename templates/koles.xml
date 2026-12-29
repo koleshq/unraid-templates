@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>koles</Name>
+  <Repository>ghcr.io/koleshq/koles:v0.5.0</Repository>
+  <Registry>https://github.com/koleshq/koles/pkgs/container/koles</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/koleshq/koles/issues</Support>
+  <Project>https://koles.app</Project>
+  <ReadMe>https://github.com/koleshq/unraid-templates/blob/main/README.md</ReadMe>
+  <Overview>Koles is team chat and a task tracker in one app on your own server. Channels, direct messages, threads and files sit next to projects, boards, a calendar and a timeline. A message can become a task, and the task keeps a link to the message. A built-in MCP server lets AI clients work with your chat and tasks, with your rights at most. No telemetry and no user limit.
+
+First install koles-postgres and start it. After the first start of Koles open its log: a one-time link there creates your administrator account. It works for an hour; restart the container for a new one. You need no mail server for yourself. To invite other people, or to sign in on another device, fill in the SMTP values.
+
+Koles is early software (0.x). It has no voice or video calls and no native mobile apps.</Overview>
+  <Category>Productivity: Network:Messenger</Category>
+  <Icon>https://raw.githubusercontent.com/koleshq/koles/main/site/assets/koles-logo-512.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/koleshq/koles/main/site/assets/og-messenger.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/koleshq/koles/main/site/assets/og-board.png</Screenshot>
+  <License>AGPL-3.0-only</License>
+  <ExtraSearchTerms>chat tasks kanban slack linear mcp</ExtraSearchTerms>
+  <Requires>The koles-postgres template from the same repository: Koles needs a Postgres 17 of its own, with a superuser login. //koles-postgres\\</Requires>
+  <WebUI>http://[IP]:[PORT:8080]</WebUI>
+  <ExtraParams>--init --restart=unless-stopped</ExtraParams>
+  <Config Name="Web port" Target="8080" Default="8247" Mode="tcp" Description="The port Koles answers on. Change KOLES_PUBLIC_URL with it." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/koles" Mode="rw" Description="Uploaded files. The container gives the folder to its user 1000." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Address" Target="KOLES_PUBLIC_URL" Default="" Mode="" Description="The one address people open, with http:// or https:// and without a path, such as http://192.168.1.20:8247. Sign-in works at this address only." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Session secret" Target="KOLES_AUTH_SECRET" Default="" Mode="" Description="At least 32 characters. Make it in the Unraid terminal: openssl rand -hex 32. Changing it signs everybody out." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Database host" Target="KOLES_PG_HOST" Default="" Mode="" Description="The IP address of this Unraid server, where koles-postgres answers." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Database port" Target="KOLES_PG_PORT" Default="5447" Mode="" Description="The port of koles-postgres on this server." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Database password" Target="KOLES_PG_PASSWORD" Default="" Mode="" Description="The same as in koles-postgres." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Database user" Target="KOLES_PG_USER" Default="koles" Mode="" Description="Must be a superuser of its Postgres 17." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Database name" Target="KOLES_DB_NAME" Default="koles" Mode="" Description="" Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Administrator's email" Target="KOLES_ADMIN_EMAIL" Default="" Mode="" Description="May stay empty: the setup link in the log then asks for it." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="SMTP host" Target="KOLES_SMTP_HOST" Default="" Mode="" Description="Optional. Needed to invite people and to sign in on another device: Koles sends codes by email." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="SMTP sender" Target="KOLES_SMTP_FROM" Default="" Mode="" Description="Required with an SMTP host, such as koles@example.com." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="SMTP port" Target="KOLES_SMTP_PORT" Default="587" Mode="" Description="465 means TLS from the first byte, any other port STARTTLS." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="SMTP user" Target="KOLES_SMTP_USER" Default="" Mode="" Description="Together with the password, or neither." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="SMTP password" Target="KOLES_SMTP_PASS" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="SMTP TLS" Target="KOLES_SMTP_SECURE" Default="" Mode="" Description="1 asks for TLS from the first byte on a port other than 465." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Behind a proxy" Target="KOLES_TRUST_PROXY" Default="" Mode="" Description="1 only when exactly one reverse proxy that sets X-Forwarded-For is in front and nobody can reach the port past it." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
