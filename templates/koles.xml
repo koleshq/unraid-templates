@@ -3,7 +3,7 @@
   <Name>koles</Name>
   <Repository>ghcr.io/koleshq/koles:v0.5.0</Repository>
   <Registry>https://github.com/koleshq/koles/pkgs/container/koles</Registry>
-  <Network>bridge</Network>
+  <Network>koles</Network>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/koleshq/koles/issues</Support>
@@ -11,7 +11,7 @@
   <ReadMe>https://github.com/koleshq/unraid-templates/blob/main/README.md</ReadMe>
   <Overview>Koles is team chat and a task tracker in one app on your own server. Channels, direct messages, threads and files sit next to projects, boards, a calendar and a timeline. A message can become a task, and the task keeps a link to the message. A built-in MCP server lets AI clients work with your chat and tasks, with your rights at most. No telemetry and no user limit.
 
-First install koles-postgres and start it. After the first start of Koles open its log: a one-time link there creates your administrator account. It works for an hour; restart the container for a new one. You need no mail server for yourself. To invite other people, or to sign in on another device, fill in the SMTP values.
+First run docker network create koles in the Unraid terminal, then install koles-postgres and start it. After the first start of Koles open its log: a one-time link there creates your administrator account. It works for an hour; restart the container for a new one. You need no mail server for yourself. To invite other people, or to sign in on another device, fill in the SMTP values.
 
 Koles is early software (0.x). It has no voice or video calls and no native mobile apps.</Overview>
   <Category>Productivity: Network:Messenger</Category>
@@ -20,15 +20,15 @@ Koles is early software (0.x). It has no voice or video calls and no native mobi
   <Screenshot>https://raw.githubusercontent.com/koleshq/koles/main/site/assets/og-board.png</Screenshot>
   <License>AGPL-3.0-only</License>
   <ExtraSearchTerms>chat tasks kanban slack linear mcp</ExtraSearchTerms>
-  <Requires>The koles-postgres template from the same repository: Koles needs a Postgres 17 of its own, with a superuser login. //koles-postgres\\</Requires>
+  <Requires>The koles-postgres template from the same repository: Koles needs a Postgres 17 of its own, with a superuser login. Both run on a custom Docker network: docker network create koles. //koles-postgres\\</Requires>
   <WebUI>http://[IP]:[PORT:8080]</WebUI>
   <ExtraParams>--init --restart=unless-stopped</ExtraParams>
   <Config Name="Web port" Target="8080" Default="8247" Mode="tcp" Description="The port Koles answers on. Change KOLES_PUBLIC_URL with it." Type="Port" Display="always" Required="true" Mask="false"/>
   <Config Name="Data" Target="/data" Default="/mnt/user/appdata/koles" Mode="rw" Description="Uploaded files. The container gives the folder to its user 1000." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Address" Target="KOLES_PUBLIC_URL" Default="" Mode="" Description="The one address people open, with http:// or https:// and without a path, such as http://192.168.1.20:8247. Sign-in works at this address only." Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Session secret" Target="KOLES_AUTH_SECRET" Default="" Mode="" Description="At least 32 characters. Make it in the Unraid terminal: openssl rand -hex 32. Changing it signs everybody out." Type="Variable" Display="always" Required="true" Mask="true"/>
-  <Config Name="Database host" Target="KOLES_PG_HOST" Default="" Mode="" Description="The IP address of this Unraid server, where koles-postgres answers." Type="Variable" Display="always" Required="true" Mask="false"/>
-  <Config Name="Database port" Target="KOLES_PG_PORT" Default="5447" Mode="" Description="The port of koles-postgres on this server." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Database host" Target="KOLES_PG_HOST" Default="koles-postgres" Mode="" Description="The name of the database container. It works while both containers are on the network koles." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Database port" Target="KOLES_PG_PORT" Default="5432" Mode="" Description="The port of Postgres inside the network koles." Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Database password" Target="KOLES_PG_PASSWORD" Default="" Mode="" Description="The same as in koles-postgres." Type="Variable" Display="always" Required="true" Mask="true"/>
   <Config Name="Database user" Target="KOLES_PG_USER" Default="koles" Mode="" Description="Must be a superuser of its Postgres 17." Type="Variable" Display="advanced" Required="true" Mask="false"/>
   <Config Name="Database name" Target="KOLES_DB_NAME" Default="koles" Mode="" Description="" Type="Variable" Display="advanced" Required="true" Mask="false"/>

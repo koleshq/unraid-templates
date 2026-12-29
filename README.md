@@ -32,19 +32,18 @@ This way is described by the author of Community Applications
 
 ## Install
 
-1. In the Unraid terminal make two secrets: `openssl rand -hex 24` for the database and `openssl rand -hex 32` for the sessions.
+1. In the Unraid terminal create the network both containers share: `docker network create koles`. Then make two secrets: `openssl rand -hex 24` for the database and `openssl rand -hex 32` for the sessions.
 2. Install **koles-postgres** with the first one.
 3. Install **koles**:
    - **Address** (`KOLES_PUBLIC_URL`) is the address you will open, such as `http://192.168.1.20:8247`. Sign-in works at this address only.
    - **Session secret** is the second secret.
-   - **Database host** is the IP address of the server: containers on Unraid's default network do not find each other by name.
+   - **Database host** stays `koles-postgres` and **Database port** stays `5432`: both containers are on the network `koles`.
    - **Database password** is the same as in koles-postgres.
 4. Open the log of `koles` and follow the setup link within an hour. It creates the administrator. For a new link restart the container.
 
 To invite people, or to sign in on another device, fill in the SMTP values: Koles sends sign-in codes by email.
 
-The port of the database is open to your network. To close it, put both containers on a custom Docker network, set the database host to
-`koles-postgres` and its port to `5432`, and delete the port of `koles-postgres`.
+The database publishes no port: only containers on the network `koles` can reach it.
 
 Back up both folders in `appdata`. For the database use a dump (`pg_dumpall`), or stop the container before you copy its files.
 
